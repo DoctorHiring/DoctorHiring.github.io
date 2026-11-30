@@ -117,6 +117,7 @@ footer .logo{color:#16392f;font-size:19px}
 footer .logo .big{background:none;-webkit-text-fill-color:#c9a24a;color:#c9a24a}
 .fab{position:fixed;inset-inline-start:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;font-weight:700;text-decoration:none;padding:0 18px;min-height:52px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:15px}
 @media(min-width:768px){.hero{padding:48px 44px}h1{font-size:42px;max-width:18em}.hero p{max-width:36em;font-size:17px}.grid{grid-template-columns:repeat(2,1fr)}.offers{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr 1fr}.people{grid-template-columns:1fr 1fr}.zoom{padding:44px}.zin{grid-template-columns:1fr 1fr;gap:36px}.zoom h2{font-size:34px}.trs{grid-template-columns:repeat(4,1fr)}.cta .btn{display:inline-flex;width:auto;margin-inline-end:10px}}
+.totop{position:fixed;inset-inline-end:16px;bottom:16px;z-index:30;width:46px;height:46px;border-radius:50%;border:2px solid #c9a24a;background:#16392f;color:#e8c872;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s}.totop.show{opacity:1;pointer-events:auto}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #c9a24a;outline-offset:3px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -271,6 +272,7 @@ footer .logo .big{background:none;-webkit-text-fill-color:#c9a24a;color:#c9a24a}
 <div class="lock">لا تظهر السير الذاتية والتراخيص وبيانات المرشحين في هذا الموقع إطلاقًا؛ تُحفظ في مكان خاص بصلاحيات محدودة.</div>
 <footer><a class="logo" href="#top"><span class="big">D</span>octor <span class="big">H</span>iring</a><div>© Doctor Hiring</div></footer>
 </div>
+<button class="totop" id="totop" type="button" aria-label="العودة للأعلى">&#8593;</button>
 <a class="fab" data-goatcounter-click="whatsapp-click" href="https://wa.me/201115573634"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.2 14.1c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.300-.7-2.800-1.100-4.600-3.900-4.700-4.100-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .5l-.4.600-.4.400c-.1.200-.3.400-.1.700.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.700-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400z"/></svg>واتساب</a>
 <script>
 (function(){
@@ -289,5 +291,6 @@ else if(navigator.clipboard){navigator.clipboard.writeText(location.href);s.text
 })();
 </script>
 <script data-goatcounter="https://doctorhiring.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function(){var b=document.getElementById("totop");if(!b)return;addEventListener("scroll",function(){b.classList.toggle("show",scrollY>700)},{passive:true});b.addEventListener("click",function(){scrollTo({top:0,behavior:"smooth"})})})();</script>
 </body>
 </html>
