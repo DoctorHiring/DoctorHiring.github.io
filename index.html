@@ -10,7 +10,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
-<meta property="og:image" content="https://doctorhiring.github.io/2-og.png">
+<meta property="og:image" content="https://doctorhiring.github.io/2-2-og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -138,6 +138,23 @@ footer .logo .big{background:none;-webkit-text-fill-color:#c9a24a;color:#c9a24a}
 .logo.nb .t1{font-size:25px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
 .logo.nb .t2{font-size:11px;font-weight:700;letter-spacing:.6em;text-transform:uppercase;margin-top:6px;padding-left:.1em;font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif}
 @media(max-width:600px){.logo.nb .mk{width:44px;height:44px;border-width:2px}.logo.nb .tx{margin-inline-start:9px}.logo.nb .t1{font-size:16.5px}.logo.nb .t2{font-size:8.5px;letter-spacing:.5em;margin-top:4px}}
+
+.hero{position:relative;overflow:hidden;text-align:center;background:radial-gradient(70% 60% at 50% 0%,rgba(233,207,133,.20),rgba(233,207,133,0) 70%),linear-gradient(160deg,#1b5143 0%,#143a30 55%,#0b241c 100%);border:0;border-bottom:0;padding:38px 22px 34px;box-shadow:0 18px 44px rgba(11,36,28,.35)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.06;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='%23e9cf85'/%3E%3Ccircle cx='30' cy='30' r='4' fill='none' stroke='%23e9cf85'/%3E%3C/svg%3E")}
+.hero::after{content:"";position:absolute;inset:10px;border:1px solid rgba(217,183,101,.55);border-radius:16px;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hbrand{display:flex;flex-direction:column;align-items:center;margin:0 0 6px}
+.hmk{width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a7d65,#14463a 60%,#0d3027);box-shadow:0 0 0 3px #d9b765,0 0 0 7px #143a30,0 0 0 8px rgba(217,183,101,.6),0 14px 28px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
+.hmk img{width:72px;height:auto}
+.hname{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:40px;line-height:1.05;margin:20px 0 0;letter-spacing:1px;background:linear-gradient(180deg,#f7e7ae,#d9b765 75%,#c19a45);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr}
+.hsep{display:flex;align-items:center;gap:12px;justify-content:center;margin:16px auto 14px;width:min(280px,70%)}
+.hsep i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#d9b765)}.hsep i:last-child{transform:scaleX(-1)}
+.hsep b{width:8px;height:8px;background:#d9b765;transform:rotate(45deg)}
+.hero h1{font-size:27px;max-width:none;margin:0 auto 14px}
+.hero .rule{display:none}
+.hero p{margin:0 auto 20px;max-width:34em}
+.tags,.hero .actions{justify-content:center}
+@media(min-width:768px){.hero{padding:56px 44px 50px}.hmk{width:150px;height:150px}.hmk img{width:96px}.hname{font-size:60px}.hero h1{font-size:38px}.hero::after{inset:14px;border-radius:18px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Doctor Hiring","url":"https://doctorhiring.github.io/","sameAs":["https://whatsapp.com/channel/0029VauERKt3AzNKI8vpLT3U"]}</script>
 <link rel="preload" href="assets/1-plex-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -153,6 +170,8 @@ footer .logo .big{background:none;-webkit-text-fill-color:#c9a24a;color:#c9a24a}
 <div class="wrap" id="top">
 <main id="content" tabindex="-1">
 <header class="hero">
+ <div class="hbrand"><div class="hmk"><img src="assets/4-emblem-white-256.png" width="256" height="242" alt=""></div><div class="hname">Doctor Hiring</div></div>
+ <div class="hsep"><i></i><b></b><i></i></div>
  <h1>توظيف طبي للمملكة العربية السعودية ودول الخليج</h1>
  <div class="rule"></div>
  <p>نربط الأطباء والتمريض بالفرص المناسبة، ونساعد المنشآت الطبية في الوصول إلى مرشحين مناسبين لاحتياجها، مع إرشاد ومتابعة لإجراءات الترخيص والتصنيف والسفر.</p>
