@@ -143,3 +143,5 @@ body{font-family:'Kufam','Segoe UI',Tahoma,sans-serif;line-height:1.9}h1,h2,h3,.
 .closedbox{display:none;background:#efe9de;border:1px dashed #c9a24a;border-radius:14px;padding:16px;margin-top:16px;font-weight:700;color:#16392f}
 body.is-closed .closedbox{display:block}body.is-closed .cta2 .apply{display:none}.closedcta{display:none}body.is-closed .closedcta{display:inline-flex}
 body.is-closed .badge{background:#585254}
+
+@media(max-width:600px){.nv{gap:8px}.nv a:not(.btn){font-size:12px;white-space:nowrap}.bar .in{padding:8px 12px;gap:6px}.bar .btn{padding:0 12px;white-space:nowrap}}
