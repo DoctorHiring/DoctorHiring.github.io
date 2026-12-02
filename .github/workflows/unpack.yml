@@ -12,7 +12,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: unpack
         run: |
-          unzip -o -q *.zip -d .
+          ls -la *.zip || true
+          for z in *.zip; do unzip -o -q "$z" -d .; done
           rm -f *.zip
       - name: commit
         run: |
