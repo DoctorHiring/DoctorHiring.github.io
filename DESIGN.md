@@ -253,3 +253,18 @@ Checked at 375px and 1440px, all pages, with Playwright screenshots:
 - New section on `/institutions/`: «أطباء وتخصصات متاحة لمؤسستك اليوم» — six anonymised rows built from the ready-doctors tab of the tracker (specialty, SCFHS grade, readiness, experience); no names, contacts or documents. Count is derived from the row list.
 - The «آخر تحديث» date is now generated at build time (Cairo time, Arabic-Indic digits) and every announced count is derived from the single `status` field, so the headline can never disagree with `/jobs/`. Paused/closed requests, if any, render in a separate «طلبات متوقفة مؤقتًا» block.
 - 2 Dec 2026 (later): the owner made the original logo the site identity. Header, hero plate and footer now use the extracted old emblem (recoloured emerald for light surfaces, white for dark, alpha kept) with the "Doctor Hiring" wordmark set in the same Playfair 700 the old site used (`/assets/playfair-700.woff2`). No frame or ring. Header emblem 30px (149×30 lockup at 1440, 138×30 at 375), plate 86px stacked, footer 42px. favicon 64×64 and apple-touch 180×180 are an emerald rounded tile with the white emblem; `og:image` is a 1200×630 cream card with the dark lockup.
+
+## ٢ ديسمبر — قسم الترشيحات في صفحة المنشئات (٣:٥٨ م)
+طلب العميل: الترشيحات تظهر في قسم المنشئات الأول، وجنب كل ترشيح زر يتواصل بخصوصه، بلا أي بيانات شخصية.
+- القسم بقى ٦ صفوف مرشحين بكود مرجعي (DH-01 … DH-06) مع التخصص والتصنيف والمدينة والجاهزية، وسنوات الخبرة سطر صغير تحت التخصص.
+- زر «تواصل بخصوصه» لكل صف يفتح واتساب برسالة فيها الكود والتخصص والدرجة والمدينة، ثم اسم المنشأة والمدينة والتخصص المطلوب وموعد الاحتياج.
+- مفيش أسماء أو أرقام أو جهات عمل أو جنسيات في الصفحة؛ اتأكدت من ناتج البناء.
+- الجاهزية مكتوبة بأمانة: «موقف نقل الكفالة غير محدد» لملف واحد بدل ادعاء جاهزية.
+
+## ٢ ديسمبر — عمود الجنسية وتنبيه تأشيرات اليمن والسودان (٤:١٨ م)
+طلب العميل: «ضيف الجنسيه او البلد»؛ الجنسية لو مذكورة في الملف، وإلا البلد اللي هو فيه، وغير المعروف «غير مذكورة». ومعاه معلومة العميل: تأشيرات العمل لليمن والسودان غير متاحة حاليًا.
+- عمود «الجنسية» في جدول الأطباء فقط (الكوادر مفيش في ملفاتها جنسية مذكورة). القيم: اليمن (DH-01، DH-13)، السودان (DH-02)، مصر (DH-07، DH-08)، «غير مذكورة» للباقي.
+- «السودان» لـ DH-02 مصدرها تبويب «الترشيحات» في شيت المتابعة («جنسيتها سودانية»)، ومفيش ملف مرشح مستقل ليها في الذاكرة.
+- شارة «تأشيرة العمل غير متاحة» على كل صف يمني أو سوداني، وسطر تنبيه تحت الجدول بنص العميل.
+- تنبيه مفتوح: DH-13 في اليمن و«تحتاج استقدامًا»، فتنبيه التأشيرة يعني إنها مش قابلة للاستقدام حاليًا؛ محتاج قرار العميل تفضل معروضة ولا تخرج من «المتاح الآن».
+- قرار صاحب العمل (٤:٢٢ م): شارة التأشيرة على الملفات اللي برة المملكة وجنسيتها يمنية أو سودانية بس — اتشالت من DH-01 و DH-02 لأنهم جوه المملكة بنقل كفالة. DH-13 اتشالت من العرض واتحفظت في `hiddenRows` زي التمريض، والعدّاد بقى ١٢. عمود الجنسية اتضاف لقسم الكوادر بـ«غير مذكورة» للاتساق.

@@ -5,7 +5,7 @@ import { Header } from '../components/site/Header'
 import { Footer } from '../components/site/Footer'
 import { ar, ar2 } from '../lib/num'
 import { arWord } from '../data/content'
-import { institutions as inst, jobs, wa } from '../data/content'
+import { institutions as inst, jobs, wa, type TalentRow } from '../data/content'
 
 function SecHead({
   no,
@@ -31,6 +31,129 @@ function SecHead({
       </h2>
       {sub ? <p className="lead max-w-[58ch]">{sub}</p> : null}
     </header>
+  )
+}
+
+type RosterBlock = {
+  no: string
+  count?: number
+  kicker: string
+  title: string
+  sub: string
+  columns: string[]
+  showNationality?: boolean
+  alert?: string
+  rows: TalentRow[]
+  notes: string[]
+  rowCta: string
+  rowOpener: (row: TalentRow) => string
+  cta: string
+}
+
+function countLabel(n: number) {
+  if (n === 1) return 'ملف واحد جاهز'
+  if (n === 2) return 'ملفان جاهزان'
+  if (n <= 10) return `${ar(n)} ملفات جاهزة`
+  return `${ar(n)} ملفًا جاهزًا`
+}
+
+function RosterSection({ block, id }: { block: RosterBlock; id: string }) {
+  return (
+    <section className="section" aria-labelledby={id}>
+      <div className="wrap">
+        <BlurFade>
+          <SecHead id={id} no={block.no} kicker={block.kicker} title={block.title} sub={block.sub} />
+          <p className="talent-count">
+            {countLabel(block.count ?? block.rows.length)} · كل ملف بكود
+          </p>
+        </BlurFade>
+
+        <BlurFade delay={0.05}>
+          <div
+            className={`talent${block.showNationality ? ' talent--nat' : ''}`}
+            role="table"
+            aria-label={block.title}
+          >
+            <div className="talent-head" role="row">
+              {block.columns.map((col, i) => (
+                <span key={`${col}-${i}`} role="columnheader">
+                  {col}
+                </span>
+              ))}
+            </div>
+            {block.rows.map((row) => (
+              <div className="talent-row" role="row" key={row.code}>
+                <span className="talent-code" role="cell">
+                  <span dir="ltr">{row.code}</span>
+                </span>
+                <span className="talent-spec" role="cell">
+                  {row.spec}
+                  {row.years ? <span className="talent-years">{row.years}</span> : null}
+                </span>
+                <span className="talent-grade" role="cell">
+                  {row.grade}
+                </span>
+                <span className="talent-city" role="cell">
+                  {row.city}
+                </span>
+                {block.showNationality ? (
+                  <span
+                    className={`talent-nat${row.nationality && row.nationality !== 'غير مذكورة' ? '' : ' is-unknown'}`}
+                    role="cell"
+                  >
+                    {row.nationality ?? 'غير مذكورة'}
+                    {row.visaFlag ? (
+                      <span className="talent-visa">تأشيرة العمل غير متاحة</span>
+                    ) : null}
+                  </span>
+                ) : null}
+                <span className="talent-ready" role="cell">
+                  {row.ready}
+                </span>
+                <span className="talent-cta" role="cell">
+                  <Button asChild variant="line" size="sm">
+                    <a
+                      href={wa(block.rowOpener(row))}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`تواصل بخصوص الملف ${row.code} — ${row.spec} في ${row.city}`}
+                    >
+                      <MessageCircle size={15} strokeWidth={1.7} />
+                      {block.rowCta}
+                    </a>
+                  </Button>
+                </span>
+              </div>
+            ))}
+          </div>
+        </BlurFade>
+
+        <BlurFade delay={0.08}>
+          {block.alert ? (
+            <p className="talent-alert" role="note">
+              <span aria-hidden="true">!</span>
+              {block.alert}
+            </p>
+          ) : null}
+          <ul className="bullets mt-6">
+            {block.notes.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Button asChild variant="solid">
+              <a href={wa(inst.opener)} target="_blank" rel="noopener noreferrer">
+                <MessageCircle size={17} strokeWidth={1.7} />
+                {block.cta}
+              </a>
+            </Button>
+            <Button asChild variant="line">
+              <a href="/jobs/">الطلبات المفتوحة الآن</a>
+            </Button>
+          </div>
+        </BlurFade>
+      </div>
+    </section>
   )
 }
 
@@ -109,67 +232,9 @@ export function Institutions() {
           </div>
         </section>
 
-        <section className="section" aria-labelledby="inst-talent">
-          <div className="wrap">
-            <BlurFade>
-              <SecHead
-                id="inst-talent"
-                no={inst.talent.no}
-                kicker={inst.talent.kicker}
-                title={inst.talent.title}
-                sub={inst.talent.sub}
-              />
-              <p className="talent-count">{ar(inst.talent.rows.length)} ملفات جاهزة</p>
-            </BlurFade>
+        <RosterSection block={inst.talent} id="inst-talent" />
 
-            <BlurFade delay={0.05}>
-              <div className="talent" role="table" aria-label={inst.talent.title}>
-                <div className="talent-head" role="row">
-                  {inst.talent.columns.map((col) => (
-                    <span key={col} role="columnheader">
-                      {col}
-                    </span>
-                  ))}
-                </div>
-                {inst.talent.rows.map((row, i) => (
-                  <div className="talent-row" role="row" key={`${row.spec}-${row.grade}-${i}`}>
-                    <span className="talent-spec" role="cell">
-                      {row.spec}
-                    </span>
-                    <span className="talent-grade" role="cell">
-                      {row.grade}
-                    </span>
-                    <span className="talent-ready" role="cell">
-                      {row.ready}
-                    </span>
-                    <span className="talent-years" role="cell">
-                      {row.years}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </BlurFade>
-
-            <BlurFade delay={0.08}>
-              <ul className="bullets mt-6">
-                {inst.talent.notes.map((note) => (
-                  <li key={note}>{note}</li>
-                ))}
-              </ul>
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <Button asChild variant="solid">
-                  <a href={wa(inst.opener)} target="_blank" rel="noopener noreferrer">
-                    <MessageCircle size={17} strokeWidth={1.7} />
-                    {inst.talent.cta}
-                  </a>
-                </Button>
-                <Button asChild variant="line">
-                  <a href="/jobs/">الطلبات المفتوحة الآن</a>
-                </Button>
-              </div>
-            </BlurFade>
-          </div>
-        </section>
+        <RosterSection block={inst.cadres} id="inst-cadres" />
 
         <section className="section" aria-labelledby="inst-steps">
           <div className="wrap">

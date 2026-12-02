@@ -1,0 +1,5 @@
+Contact: https://wa.me/201115573634
+Contact: https://doctorhiring.github.io/#contact
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: ar, en
+Canonical: https://doctorhiring.github.io/.well-known/security.txt
