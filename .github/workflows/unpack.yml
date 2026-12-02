@@ -4,7 +4,6 @@ on:
   push:
     paths:
       - '*dist.zip'
-      - '.github/workflows/unpack.yml'
 
 permissions:
   contents: write
