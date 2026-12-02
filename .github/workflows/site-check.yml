@@ -1,0 +1,70 @@
+# فحص موقع Doctor Hiring: ملفات الموقع والروابط الداخلية مع كل تعديل، وفحص الموقع الحي والروابط الخارجية أسبوعيًا.
+name: site-check
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['*dist.zip']
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check site files
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, re, sys, json, glob, urllib.request, xml.etree.ElementTree as ET
+          from urllib.parse import urlparse, unquote
+          SITE = 'https://doctorhiring.github.io'
+          errs = []
+          def target(path):
+              p = unquote(path.split('#')[0].split('?')[0])
+              f = p.lstrip('/')
+              return [f, f + '.html', os.path.join(f, 'index.html')] if f else ['index.html']
+          pages = [p for p in glob.glob('**/*.html', recursive=True) if not p.startswith('.')]
+          ext = set()
+          for page in pages:
+              txt = open(page, encoding='utf-8', errors='ignore').read()
+              base = '/' + os.path.dirname(page)
+              for m in re.finditer(r'<(?:a|link|img|script|source|iframe)\b[^>]*?\s(?:href|src)="([^"]+)"', txt):
+                  u = m.group(1).strip()
+                  if u.startswith(('http://', 'https://')):
+                      if not u.startswith(SITE): ext.add(u)
+                      continue
+                  if u.startswith(('#', 'mailto:', 'tel:', 'javascript:', 'data:', '//')) or not u: continue
+                  path = u if u.startswith('/') else os.path.normpath(os.path.join(base, u))
+                  if not any(os.path.exists(t) for t in target(path)):
+                      errs.append(f'broken internal link in {page}: {u}')
+              for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', txt, re.S):
+                  try: json.loads(m.group(1))
+                  except Exception as e: errs.append(f'bad JSON-LD in {page}: {e}')
+          urls = [e.text.strip() for e in ET.parse('sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+          for u in urls:
+              if not any(os.path.exists(t) for t in target(urlparse(u).path)):
+                  errs.append(f'sitemap URL has no file: {u}')
+          for k in glob.glob('*.txt'):
+              n = k[:-4]
+              if re.fullmatch(r'[0-9a-f]{32}', n) and open(k).read().strip() != n:
+                  errs.append(f'IndexNow key file content mismatch: {k}')
+          print(f'{len(pages)} pages, {len(urls)} sitemap URLs, {len(ext)} external links')
+          if os.environ.get('GITHUB_EVENT_NAME') in ('schedule', 'workflow_dispatch'):
+              def get(u):
+                  r = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 DoctorHiring-site-check'})
+                  return urllib.request.urlopen(r, timeout=25).status
+              for u in urls:
+                  try: get(u)
+                  except Exception as e: errs.append(f'live URL failed: {u} ({e})')
+              for u in sorted(ext):
+                  try: get(u)
+                  except urllib.error.HTTPError as e:
+                      if e.code in (401, 403, 405, 429, 999): print(f'warn {e.code}: {u}')
+                      else: errs.append(f'external link {e.code}: {u}')
+                  except Exception as e: print(f'warn unreachable: {u} ({e})')
+          for e in errs: print('ERROR', e)
+          sys.exit(1 if errs else 0)
+          PY
