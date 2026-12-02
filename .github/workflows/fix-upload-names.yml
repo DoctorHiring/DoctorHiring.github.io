@@ -1,0 +1,55 @@
+name: fix-upload-names
+
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-upload-names.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strip upload prefixes
+        run: |
+          set -eu
+          shopt -s nullglob
+          git config user.name "Doctor Hiring"
+          git config user.email "doctorhiring@users.noreply.github.com"
+          move() {
+            src="$1"
+            dst="$2"
+            if [ -f "$src" ]; then
+              echo "rename $src -> $dst"
+              mkdir -p "$(dirname "$dst")"
+              git mv -f "$src" "$dst"
+            fi
+          }
+          for f in [0-9]*-index.html; do
+            move "$f" "index.html"
+          done
+          for f in [0-9]*-sitemap.xml; do
+            move "$f" "sitemap.xml"
+          done
+          for d in institutions concepts jobs; do
+            for f in "$d"/[0-9]*-index.html; do
+              move "$f" "$d/index.html"
+            done
+          done
+          for f in jobs/*/[0-9]*-index.html; do
+            move "$f" "$(dirname "$f")/index.html"
+          done
+          for f in static/[0-9]*-*; do
+            b=$(basename "$f")
+            move "$f" "static/${b#*-}"
+          done
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to rename"
+          else
+            git commit -m "Fix file names from upload"
+            git push
+          fi
