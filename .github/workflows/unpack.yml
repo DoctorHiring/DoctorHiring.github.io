@@ -3,7 +3,8 @@ name: unpack-dist
 on:
   push:
     paths:
-      - 'dist.zip'
+      - '*dist.zip'
+      - '.github/workflows/unpack.yml'
 
 permissions:
   contents: write
@@ -16,8 +17,7 @@ jobs:
       - name: Unpack build and commit
         run: |
           set -eu
-          unzip -o dist.zip -d .
-          rm -f dist.zip
+          for z in *dist.zip; do unzip -o "$z" -d .; rm -f "$z"; done
           git config user.name "Doctor Hiring"
           git config user.email "doctorhiring@users.noreply.github.com"
           git add -A
