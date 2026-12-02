@@ -1,0 +1,42 @@
+# النشر الدائم لموقع Doctor Hiring
+# يستقبل dist.zip في جذر الريبو، يفكّه فوق الملفات، يمسح الـ zip، ويعمل commit وpush.
+# مش بيشتغل غير لما الدفعة تحتوي ملف dist.zip، ومش بيفشل لو مفيش تغيير.
+name: publish
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '*dist.zip'
+permissions:
+  contents: write
+concurrency:
+  group: publish-main
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack build
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          zips=(*.zip)
+          if [ ${#zips[@]} -eq 0 ]; then echo "no zip in this push"; exit 0; fi
+          for z in "${zips[@]}"; do
+            echo "unpacking $z"
+            unzip -o -q "$z" -d .
+          done
+          rm -f "${zips[@]}"
+      - name: Commit and push
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "DoctorHiring"
+          git config user.email "doctorhiring@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          git commit -m "publish: build from dist.zip"
+          git push

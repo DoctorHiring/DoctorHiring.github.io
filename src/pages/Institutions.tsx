@@ -73,6 +73,7 @@ function RosterSection({ block, id }: { block: RosterBlock; id: string }) {
             className={`talent${block.showNationality ? ' talent--nat' : ''}`}
             role="table"
             aria-label={block.title}
+            data-clarity-mask="true"
           >
             <div className="talent-head" role="row">
               {block.columns.map((col, i) => (
