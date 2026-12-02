@@ -12,7 +12,8 @@ permissions:
   contents: write
 concurrency:
   group: publish-main
-  cancel-in-progress: false
+  # النسخة الأحدث تلغي القديمة المستنية بدل ما تتصادم معاها على main
+  cancel-in-progress: true
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -39,4 +40,19 @@ jobs:
           git add -A
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
           git commit -m "publish: build from dist.zip"
-          git push
+          # main ممكن يكون اتحرك أثناء التشغيل، فبنعيد المحاولة بـ rebase بدل ما الرَن يفشل ويبعت إيميل فشل
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "push rejected on attempt $attempt, rebasing on origin/main"
+            git fetch origin main
+            if ! git rebase -X theirs origin/main; then
+              git rebase --abort || true
+              git merge -X theirs origin/main -m "merge origin/main before publish"
+            fi
+            sleep 3
+          done
+          echo "push failed after 3 attempts"
+          exit 1
