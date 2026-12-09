@@ -1,0 +1,1 @@
+var e=[`٠`,`١`,`٢`,`٣`,`٤`,`٥`,`٦`,`٧`,`٨`,`٩`],t=t=>String(t).replace(/[0-9]/g,t=>e[Number(t)]),n=e=>e<10?`٠`+t(e):t(e);export{n,t};
