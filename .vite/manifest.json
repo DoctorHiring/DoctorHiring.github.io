@@ -1,13 +1,13 @@
 {
-  "_InstLine-BKvautrF.js": {
-    "file": "static/InstLine-BKvautrF.js",
+  "_InstLine-BcMl8Sao.js": {
+    "file": "static/InstLine-BcMl8Sao.js",
     "name": "InstLine",
     "imports": [
       "index.html"
     ]
   },
   "index.html": {
-    "file": "static/index-CBVl5rNg.js",
+    "file": "static/index-CTK30FGs.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -17,7 +17,8 @@
       "src/pages/CollectPediatric.tsx",
       "src/pages/Talent.tsx",
       "src/pages/Roster.tsx",
-      "src/pages/Licence.tsx"
+      "src/pages/Licence.tsx",
+      "src/pages/Facilities.tsx"
     ],
     "assets": [
       "static/kufam-arabic-wght-normal-BK6boWM3.woff2",
@@ -73,17 +74,17 @@
     "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff2"
   },
   "src/pages/CollectPediatric.tsx": {
-    "file": "static/CollectPediatric-DFeZaviZ.js",
+    "file": "static/CollectPediatric-xsF8ssA4.js",
     "name": "CollectPediatric",
     "src": "src/pages/CollectPediatric.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_InstLine-BKvautrF.js"
+      "_InstLine-BcMl8Sao.js"
     ]
   },
   "src/pages/Concepts.tsx": {
-    "file": "static/Concepts-Cc8zVCsH.js",
+    "file": "static/Concepts-CatVNjBk.js",
     "name": "Concepts",
     "src": "src/pages/Concepts.tsx",
     "isDynamicEntry": true,
@@ -92,17 +93,26 @@
     ]
   },
   "src/pages/Cv.tsx": {
-    "file": "static/Cv-CyjQ9PIx.js",
+    "file": "static/Cv-B8Kwv_aZ.js",
     "name": "Cv",
     "src": "src/pages/Cv.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_InstLine-BKvautrF.js"
+      "_InstLine-BcMl8Sao.js"
+    ]
+  },
+  "src/pages/Facilities.tsx": {
+    "file": "static/Facilities-BOfZFqj7.js",
+    "name": "Facilities",
+    "src": "src/pages/Facilities.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
     ]
   },
   "src/pages/Licence.tsx": {
-    "file": "static/Licence-8nLrQL9B.js",
+    "file": "static/Licence-DasOg5cr.js",
     "name": "Licence",
     "src": "src/pages/Licence.tsx",
     "isDynamicEntry": true,
@@ -111,7 +121,7 @@
     ]
   },
   "src/pages/Roster.tsx": {
-    "file": "static/Roster-Cz1GJgjP.js",
+    "file": "static/Roster-DoL-AAJX.js",
     "name": "Roster",
     "src": "src/pages/Roster.tsx",
     "isDynamicEntry": true,
@@ -120,7 +130,7 @@
     ]
   },
   "src/pages/Talent.tsx": {
-    "file": "static/Talent-CzsKUyXY.js",
+    "file": "static/Talent-CYws43Ne.js",
     "name": "Talent",
     "src": "src/pages/Talent.tsx",
     "isDynamicEntry": true,
@@ -129,7 +139,7 @@
     ]
   },
   "style.css": {
-    "file": "static/style-D3p5AXjM.css",
+    "file": "static/style-B5U-xYBd.css",
     "src": "style.css"
   }
 }
