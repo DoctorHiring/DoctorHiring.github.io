@@ -1,20 +1,20 @@
 {
-  "_InstLine-BLBZrj35.js": {
-    "file": "static/InstLine-BLBZrj35.js",
+  "_InstLine-Drz8iP7Z.js": {
+    "file": "static/InstLine-Drz8iP7Z.js",
     "name": "InstLine",
     "imports": [
       "index.html"
     ]
   },
-  "_file-text-BIBCPh5H.js": {
-    "file": "static/file-text-BIBCPh5H.js",
+  "_file-text-C76iHtvI.js": {
+    "file": "static/file-text-C76iHtvI.js",
     "name": "file-text",
     "imports": [
       "index.html"
     ]
   },
   "index.html": {
-    "file": "static/index-CWUqXkL7.js",
+    "file": "static/index-Bvfgo0Z2.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -27,7 +27,9 @@
       "src/pages/Roster.tsx",
       "src/pages/Licence.tsx",
       "src/pages/Facilities.tsx",
-      "src/pages/Services.tsx"
+      "src/pages/Services.tsx",
+      "src/pages/Marketing.tsx",
+      "src/pages/Reels.tsx"
     ],
     "assets": [
       "static/kufam-arabic-wght-normal-BK6boWM3.woff2",
@@ -83,17 +85,17 @@
     "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff2"
   },
   "src/pages/CollectPediatric.tsx": {
-    "file": "static/CollectPediatric-Bmx7TY46.js",
+    "file": "static/CollectPediatric-BP_wrLBs.js",
     "name": "CollectPediatric",
     "src": "src/pages/CollectPediatric.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_InstLine-BLBZrj35.js"
+      "_InstLine-Drz8iP7Z.js"
     ]
   },
   "src/pages/Concepts.tsx": {
-    "file": "static/Concepts-SwO2-8F3.js",
+    "file": "static/Concepts-BKhGjuZg.js",
     "name": "Concepts",
     "src": "src/pages/Concepts.tsx",
     "isDynamicEntry": true,
@@ -102,18 +104,18 @@
     ]
   },
   "src/pages/Cv.tsx": {
-    "file": "static/Cv--EMNyxZy.js",
+    "file": "static/Cv-VR6WLfUP.js",
     "name": "Cv",
     "src": "src/pages/Cv.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_file-text-BIBCPh5H.js",
-      "_InstLine-BLBZrj35.js"
+      "_file-text-C76iHtvI.js",
+      "_InstLine-Drz8iP7Z.js"
     ]
   },
   "src/pages/Facilities.tsx": {
-    "file": "static/Facilities-DNgLYEfp.js",
+    "file": "static/Facilities-C2TRLb1z.js",
     "name": "Facilities",
     "src": "src/pages/Facilities.tsx",
     "isDynamicEntry": true,
@@ -122,7 +124,7 @@
     ]
   },
   "src/pages/Licence.tsx": {
-    "file": "static/Licence-BjLywh35.js",
+    "file": "static/Licence-Bp4MqArQ.js",
     "name": "Licence",
     "src": "src/pages/Licence.tsx",
     "isDynamicEntry": true,
@@ -130,19 +132,37 @@
       "index.html"
     ]
   },
+  "src/pages/Marketing.tsx": {
+    "file": "static/Marketing-Cer4mebq.js",
+    "name": "Marketing",
+    "src": "src/pages/Marketing.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ]
+  },
   "src/pages/Portfolio.tsx": {
-    "file": "static/Portfolio-CCWRpqvr.js",
+    "file": "static/Portfolio-GrZD3GrP.js",
     "name": "Portfolio",
     "src": "src/pages/Portfolio.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_file-text-BIBCPh5H.js",
-      "_InstLine-BLBZrj35.js"
+      "_file-text-C76iHtvI.js",
+      "_InstLine-Drz8iP7Z.js"
+    ]
+  },
+  "src/pages/Reels.tsx": {
+    "file": "static/Reels-71gnpyjM.js",
+    "name": "Reels",
+    "src": "src/pages/Reels.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
     ]
   },
   "src/pages/Roster.tsx": {
-    "file": "static/Roster-BL_AmKd0.js",
+    "file": "static/Roster-CVaWcKVk.js",
     "name": "Roster",
     "src": "src/pages/Roster.tsx",
     "isDynamicEntry": true,
@@ -151,7 +171,7 @@
     ]
   },
   "src/pages/Services.tsx": {
-    "file": "static/Services-7kLGzgfG.js",
+    "file": "static/Services-DDlcakhW.js",
     "name": "Services",
     "src": "src/pages/Services.tsx",
     "isDynamicEntry": true,
@@ -160,7 +180,7 @@
     ]
   },
   "src/pages/Talent.tsx": {
-    "file": "static/Talent-Btj4Ea2v.js",
+    "file": "static/Talent-1Y40YEqS.js",
     "name": "Talent",
     "src": "src/pages/Talent.tsx",
     "isDynamicEntry": true,
