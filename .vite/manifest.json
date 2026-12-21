@@ -1,20 +1,20 @@
 {
-  "_InstLine-BrBcL0Dy.js": {
-    "file": "static/InstLine-BrBcL0Dy.js",
+  "_InstLine-KuvHTtzH.js": {
+    "file": "static/InstLine-KuvHTtzH.js",
     "name": "InstLine",
     "imports": [
       "index.html"
     ]
   },
-  "_file-text-DenLQZ_Q.js": {
-    "file": "static/file-text-DenLQZ_Q.js",
+  "_file-text-DlGGR5-Z.js": {
+    "file": "static/file-text-DlGGR5-Z.js",
     "name": "file-text",
     "imports": [
       "index.html"
     ]
   },
   "index.html": {
-    "file": "static/index-CbpXdKpG.js",
+    "file": "static/index-OXeyr--D.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -35,13 +35,7 @@
       "static/kufam-arabic-wght-normal-BK6boWM3.woff2",
       "static/kufam-vietnamese-wght-normal-CI9R_8Bz.woff2",
       "static/kufam-latin-ext-wght-normal-DNa9Yhdd.woff2",
-      "static/kufam-latin-wght-normal-CyZEOeQL.woff2",
-      "static/ibm-plex-sans-arabic-arabic-400-normal-CyU-ddYS.woff2",
-      "static/ibm-plex-sans-arabic-arabic-400-normal-EA1o-u_Q.woff",
-      "static/ibm-plex-sans-arabic-arabic-600-normal-0pRdybE_.woff2",
-      "static/ibm-plex-sans-arabic-arabic-600-normal-MJZ0liF5.woff",
-      "static/ibm-plex-sans-arabic-latin-400-normal-Bo5KPYvw.woff2",
-      "static/ibm-plex-sans-arabic-latin-400-normal-CFZh1unN.woff"
+      "static/kufam-latin-wght-normal-CyZEOeQL.woff2"
     ]
   },
   "node_modules/@fontsource-variable/kufam/files/kufam-arabic-wght-normal.woff2": {
@@ -60,42 +54,18 @@
     "file": "static/kufam-vietnamese-wght-normal-CI9R_8Bz.woff2",
     "src": "node_modules/@fontsource-variable/kufam/files/kufam-vietnamese-wght-normal.woff2"
   },
-  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff": {
-    "file": "static/ibm-plex-sans-arabic-arabic-400-normal-EA1o-u_Q.woff",
-    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff"
-  },
-  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2": {
-    "file": "static/ibm-plex-sans-arabic-arabic-400-normal-CyU-ddYS.woff2",
-    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2"
-  },
-  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff": {
-    "file": "static/ibm-plex-sans-arabic-arabic-600-normal-MJZ0liF5.woff",
-    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff"
-  },
-  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2": {
-    "file": "static/ibm-plex-sans-arabic-arabic-600-normal-0pRdybE_.woff2",
-    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2"
-  },
-  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff": {
-    "file": "static/ibm-plex-sans-arabic-latin-400-normal-CFZh1unN.woff",
-    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff"
-  },
-  "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff2": {
-    "file": "static/ibm-plex-sans-arabic-latin-400-normal-Bo5KPYvw.woff2",
-    "src": "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff2"
-  },
   "src/pages/CollectPediatric.tsx": {
-    "file": "static/CollectPediatric-B1C4re3m.js",
+    "file": "static/CollectPediatric-DrTB1yxf.js",
     "name": "CollectPediatric",
     "src": "src/pages/CollectPediatric.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_InstLine-BrBcL0Dy.js"
+      "_InstLine-KuvHTtzH.js"
     ]
   },
   "src/pages/Concepts.tsx": {
-    "file": "static/Concepts-D9myFyTm.js",
+    "file": "static/Concepts-iqYRI-pf.js",
     "name": "Concepts",
     "src": "src/pages/Concepts.tsx",
     "isDynamicEntry": true,
@@ -104,18 +74,18 @@
     ]
   },
   "src/pages/Cv.tsx": {
-    "file": "static/Cv-D-HXJ5zv.js",
+    "file": "static/Cv-C-CJtFdG.js",
     "name": "Cv",
     "src": "src/pages/Cv.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_file-text-DenLQZ_Q.js",
-      "_InstLine-BrBcL0Dy.js"
+      "_file-text-DlGGR5-Z.js",
+      "_InstLine-KuvHTtzH.js"
     ]
   },
   "src/pages/Facilities.tsx": {
-    "file": "static/Facilities-DZIAYpda.js",
+    "file": "static/Facilities-CLdMERfR.js",
     "name": "Facilities",
     "src": "src/pages/Facilities.tsx",
     "isDynamicEntry": true,
@@ -124,7 +94,7 @@
     ]
   },
   "src/pages/Licence.tsx": {
-    "file": "static/Licence-B0iEOISn.js",
+    "file": "static/Licence-CCyl81oC.js",
     "name": "Licence",
     "src": "src/pages/Licence.tsx",
     "isDynamicEntry": true,
@@ -133,7 +103,7 @@
     ]
   },
   "src/pages/Marketing.tsx": {
-    "file": "static/Marketing-B07ND_yW.js",
+    "file": "static/Marketing-DiHL8nU2.js",
     "name": "Marketing",
     "src": "src/pages/Marketing.tsx",
     "isDynamicEntry": true,
@@ -142,18 +112,18 @@
     ]
   },
   "src/pages/Portfolio.tsx": {
-    "file": "static/Portfolio-BfUIipss.js",
+    "file": "static/Portfolio-B4mXhzeU.js",
     "name": "Portfolio",
     "src": "src/pages/Portfolio.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_file-text-DenLQZ_Q.js",
-      "_InstLine-BrBcL0Dy.js"
+      "_file-text-DlGGR5-Z.js",
+      "_InstLine-KuvHTtzH.js"
     ]
   },
   "src/pages/Reels.tsx": {
-    "file": "static/Reels-DsCPbz8s.js",
+    "file": "static/Reels-DA5QUO78.js",
     "name": "Reels",
     "src": "src/pages/Reels.tsx",
     "isDynamicEntry": true,
@@ -162,7 +132,7 @@
     ]
   },
   "src/pages/Roster.tsx": {
-    "file": "static/Roster-BRNOtKjf.js",
+    "file": "static/Roster-BzyyNbQh.js",
     "name": "Roster",
     "src": "src/pages/Roster.tsx",
     "isDynamicEntry": true,
@@ -171,7 +141,7 @@
     ]
   },
   "src/pages/Services.tsx": {
-    "file": "static/Services-B1WK4Lqh.js",
+    "file": "static/Services-DpAjJX35.js",
     "name": "Services",
     "src": "src/pages/Services.tsx",
     "isDynamicEntry": true,
@@ -180,7 +150,7 @@
     ]
   },
   "src/pages/Talent.tsx": {
-    "file": "static/Talent-DXBmuWwX.js",
+    "file": "static/Talent-C43P5KXj.js",
     "name": "Talent",
     "src": "src/pages/Talent.tsx",
     "isDynamicEntry": true,
@@ -189,7 +159,7 @@
     ]
   },
   "style.css": {
-    "file": "static/style-pAqlvng2.css",
+    "file": "static/style-BhjbHhh1.css",
     "src": "style.css"
   }
 }
