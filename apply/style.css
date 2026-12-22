@@ -23,3 +23,508 @@
   body[data-nav="open"] .menu-btn .menu-i{display:none}
   body[data-nav="open"]{overflow:hidden}
 }
+
+/* =====================================================================
+   الهيدر — نسخة ٣ (٢٢ ديسمبر ٢٠٢٦)
+   ---------------------------------------------------------------------
+   صف واحد على الشاشات الواسعة: الشعار، ثم كل الأقسام الأساسية ظاهرة،
+   ثم واتساب وزر «المزيد». على الموبايل: صف الشعار، وتحته شريط أقسام
+   أفقي بيتسحب بدل ما الأقسام تختفي جوه قائمة.
+   الحركة كلها على transform/opacity (كومبوزيتور) — مفيش layout shift،
+   والهيدر ارتفاعه ثابت في الحالتين عشان المحتوى مايقفزش.
+   الكتلة دي مش جوّه @layer عن قصد: هي آخر كتلة في الملف وبتلغي قواعد
+   الهيدر القديمة بالترتيب من غير ما نلمسها.
+   ===================================================================== */
+
+/* ---------- ١. الغلاف ---------- */
+.site-head {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  overflow: visible;
+  background: linear-gradient(180deg, #0c2e25 0%, #0a2a21 100%);
+  border-bottom: 1px solid rgba(217, 185, 120, 0.26);
+  transition: background-color 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
+  animation: head-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes head-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* الحالة اللزقة: نفس الارتفاع بالظبط — بيتغيّر السطح والظل بس */
+.site-head.is-stuck {
+  background: linear-gradient(180deg, #0b2b22 0%, #08241c 100%);
+  border-bottom-color: rgba(217, 185, 120, 0.46);
+  box-shadow: 0 26px 44px -30px rgba(0, 0, 0, 0.95), 0 1px 0 rgba(217, 185, 120, 0.2);
+}
+
+.site-head.is-stuck .head-strip {
+  background: linear-gradient(90deg, #b18e49, #d3b273 50%, #b18e49);
+}
+
+.site-head.is-stuck .brand-mark {
+  transform: scale(0.94);
+}
+
+/* ---------- ٢. شريط التقدّم ---------- */
+.site-head .progress {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: right center;
+  background: linear-gradient(90deg, #f0dca8, var(--color-gold-soft));
+  transition: transform 120ms linear;
+  pointer-events: none;
+}
+
+/* ---------- ٣. الشريط الذهبي ---------- */
+.site-head .head-strip {
+  min-height: 40px;
+  padding-block: 0.34rem;
+  font-size: 0.76rem;
+  transition: opacity 320ms ease, background 240ms ease;
+}
+
+/* ---------- ٤. الصف ---------- */
+.site-head .head-row {
+  position: static;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 64px;
+  padding-block: 0.2rem;
+}
+
+/* ---------- ٥. الشعار ---------- */
+.site-head .brand-group {
+  position: static;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  flex-shrink: 0;
+  margin-inline-start: 0;
+}
+
+.site-head .brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-head .logo-mark {
+  height: 36px;
+  width: auto;
+}
+
+.site-head .logo-word {
+  font-size: 1.06rem;
+  letter-spacing: 0.01em;
+}
+
+.site-head .brand-tag {
+  font-size: 0.58rem;
+  line-height: 1.35;
+  color: rgba(240, 220, 168, 0.66);
+  text-align: start;
+  padding-inline-start: 0.15rem;
+}
+
+/* ---------- ٦. شريط الأقسام ---------- */
+.site-head .head-nav {
+  order: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 0.75rem;
+}
+
+.site-head .head-nav::-webkit-scrollbar {
+  display: none;
+}
+
+/* margin:auto جوه سكرولر: بيوسّط لما فيه مساحة، وبيصفر لما يفيض
+   فالسحب بيوصل لآخر عنصر بدل ما أول عنصر يتقصّ */
+.site-head .head-nav-track {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  margin-inline: auto;
+  padding-inline: 0.1rem;
+}
+
+.site-head .head-nav .nav-link {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.3rem 0.62rem;
+  border: 0;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: rgba(239, 231, 213, 0.84);
+  text-decoration: none;
+  overflow: hidden;
+  scroll-snap-align: start;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+/* المسحة الذهبية عند المرور/التركيز */
+.site-head .head-nav .nav-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    rgba(217, 185, 120, 0) 18%,
+    rgba(217, 185, 120, 0.26) 50%,
+    rgba(217, 185, 120, 0) 82%
+  );
+  transform: translateX(-135%);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-head .head-nav .nav-link:hover::before,
+.site-head .head-nav .nav-link:focus-visible::before {
+  transform: translateX(135%);
+}
+
+.site-head .head-nav .nav-link::after {
+  content: none;
+}
+
+.site-head .head-nav .nav-link:hover,
+.site-head .head-nav .nav-link:focus-visible {
+  color: #fffdf7;
+  background-color: rgba(217, 185, 120, 0.08);
+}
+
+/* الصفحة الحالية: خط ذهبي تحتها وخلفية خفيفة */
+.site-head .head-nav .nav-link[aria-current='page'] {
+  color: #fffdf7;
+  background-color: rgba(217, 185, 120, 0.1);
+}
+
+.site-head .head-nav .nav-link[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0.55rem;
+  bottom: 0.22rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #e8c987, #f0dca8);
+  transform: none;
+}
+
+/* ---------- ٧. واتساب و«المزيد» ---------- */
+.site-head .head-cta {
+  order: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-inline-start: 0;
+  flex-shrink: 0;
+}
+
+.site-head .wa-btn {
+  min-height: 42px;
+  padding-inline: 1rem;
+  font-size: 0.84rem;
+}
+
+.site-head .menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  width: auto;
+  height: 42px;
+  min-height: 42px;
+  padding-inline: 0.7rem;
+  border: 1px solid rgba(217, 185, 120, 0.42);
+  border-radius: 6px;
+  background: transparent;
+  color: #f0dca8;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 140ms ease;
+}
+
+.site-head .menu-btn:hover {
+  background: var(--color-gold-soft);
+  border-color: var(--color-gold-soft);
+  color: #0a2a21;
+}
+
+.site-head .menu-btn:active {
+  transform: scale(0.96);
+}
+
+/* ---------- ٨. الواسع: صف واحد وكل الأقسام جواه ---------- */
+@media (min-width: 1360px) {
+  .site-head .wrap {
+    max-width: 1400px;
+  }
+
+  .site-head .head-nav .nav-link {
+    font-size: 0.8rem;
+    padding-inline: 0.42rem;
+  }
+}
+
+@media (min-width: 1360px) and (max-width: 1439px) {
+  /* لابتوب ١٣٦٦: نلغي كلمة «المزيد» من الزر عشان الصف كله يفضل صف واحد */
+  .site-head .menu-btn {
+    width: 42px;
+    padding: 0;
+  }
+
+  .site-head .menu-btn-label {
+    display: none;
+  }
+}
+
+/* ---------- ٨ب. الأضيق من ١٣٦٠: صف الشعار، وتحته شريط الأقسام ---------- */
+@media (max-width: 1359px) {
+  .site-head .head-row {
+    flex-wrap: wrap;
+    min-height: 0;
+    padding-block: 0.3rem 0.15rem;
+    gap: 0.4rem 0.6rem;
+  }
+
+  .site-head .brand-group {
+    order: 1;
+  }
+
+  .site-head .head-cta {
+    order: 2;
+    margin-inline-start: auto;
+  }
+
+  .site-head .head-nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: flex-start;
+    padding-block: 0.1rem 0.3rem;
+    border-top: 1px solid rgba(217, 185, 120, 0.13);
+    /* تلاشي عند الطرف البعيد: بيفهّم إن فيه كمان بيتسحب */
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 18px), transparent 100%);
+    mask-image: linear-gradient(to left, #000 calc(100% - 18px), transparent 100%);
+  }
+
+  .site-head .head-nav-track {
+    margin-inline: 0;
+    padding-inline: 0.7rem;
+  }
+
+  .site-head .head-nav .nav-link {
+    min-height: 36px;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.82rem;
+  }
+
+  .site-head .menu-btn {
+    width: 42px;
+    padding: 0;
+  }
+
+  .site-head .menu-btn-label {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-head .head-strip {
+    min-height: 32px;
+    padding-block: 0.28rem;
+    font-size: 0.68rem;
+  }
+
+  .site-head .head-row {
+    padding-block: 0.28rem 0.12rem;
+  }
+
+  .site-head .logo-mark {
+    height: 32px;
+  }
+
+  .site-head .logo-word {
+    font-size: 0.98rem;
+  }
+
+  .site-head .brand-tag {
+    display: none;
+  }
+
+  .site-head .wa-btn {
+    width: 42px;
+    min-height: 42px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .site-head .wa-label {
+    display: none;
+  }
+
+  .site-head .wa-ico {
+    display: block;
+  }
+
+  .site-head .head-nav .nav-link {
+    min-height: 34px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ---------- ٩. احترام تقليل الحركة ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .site-head,
+  .site-head .brand-mark,
+  .site-head .head-strip,
+  .site-head .head-nav .nav-link,
+  .site-head .head-nav .nav-link::before,
+  .site-head .menu-btn,
+  .site-head .progress {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .site-head .head-nav .nav-link::before {
+    display: none;
+  }
+}
+
+/* ---------- ١٠. عنوان الهيرو اللي بيلف على خطوط الخدمة ---------- */
+.hero-rot {
+  display: grid;
+  gap: 0;
+}
+
+.hero-rot-line {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 480ms ease, transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.hero-rot-line.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rot-line {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ---------- ١٢. مسافة الأنكور تحت الهيدر الجديد ----------
+   الهيدر بقى ١٠٥ بكسل على الواسع و١٣٥ على الموبايل (كان ١٦٨/١٩٠)،
+   فالمسافة القديمة كانت بتسيب فراغ زيادة تحت الهيدر عند أي قفزة لأنكور. */
+:where(section, div, main, h1, h2, h3, p, dl)[id] {
+  scroll-margin-top: 118px;
+}
+
+@media (max-width: 1359px) {
+  :where(section, div, main, h1, h2, h3, p, dl)[id] {
+    scroll-margin-top: 152px;
+  }
+}
+
+/* ---------- ١١. درج «المزيد» على الصفحات المستقلة (بدون رياكت) ----------
+   بيتفتح جوّه الهيدر نفسه وبيزق المحتوى — مش طبقة فوق الصفحة،
+   فمافيش صراع z-index ولا قفل سكرول. */
+body[data-nav='open'] .head-nav {
+  display: block;
+  position: static;
+  inset: auto;
+  z-index: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: calc(100dvh - 9rem);
+  padding: 0.3rem 0 0.5rem;
+  border: 0;
+  background: transparent;
+  -webkit-mask-image: none;
+  mask-image: none;
+  scroll-snap-type: none;
+}
+
+body[data-nav='open'] .head-nav-track {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+body[data-nav='open'] .head-nav .nav-link {
+  width: 100%;
+  justify-content: flex-start;
+  min-height: 46px;
+  padding: 0.5rem 0.3rem;
+  font-size: 0.95rem;
+  border-radius: 0;
+  border-bottom: 1px solid rgba(217, 185, 120, 0.14);
+  background: transparent;
+}
+
+body[data-nav='open'] .head-nav .nav-link::before {
+  display: none;
+}
+
+.menu-btn .menu-x {
+  display: none;
+}
+
+body[data-nav='open'] .menu-btn .menu-i {
+  display: none;
+}
+
+body[data-nav='open'] .menu-btn .menu-x {
+  display: block;
+}
+
+body[data-nav='open'] .menu-btn {
+  background: var(--color-gold-soft);
+  border-color: var(--color-gold-soft);
+  color: #0a2a21;
+}
