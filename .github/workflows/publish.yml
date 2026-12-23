@@ -8,6 +8,7 @@ on:
       - main
     paths:
       - '*dist.zip'
+  workflow_dispatch:
 permissions:
   contents: write
 concurrency:
@@ -37,9 +38,12 @@ jobs:
           set -euo pipefail
           git config user.name "DoctorHiring"
           git config user.email "doctorhiring@users.noreply.github.com"
+          # أي bundle بيتزرع في جذر الريبو بالغلط بيتمسح هنا: مكانه الصح /static/
+          # frame-guard.js مستثنى لأنه ملف مستقل بيتحمّل من الجذر.
+          find . -maxdepth 1 -type f -name '*.js' ! -name 'frame-guard.js' -print -delete || true
           git add -A
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
-          git commit -m "publish: build from dist.zip"
+          git commit -m "publish: site update"
           # main ممكن يكون اتحرك أثناء التشغيل، فبنعيد المحاولة بـ rebase بدل ما الرَن يفشل ويبعت إيميل فشل
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then
