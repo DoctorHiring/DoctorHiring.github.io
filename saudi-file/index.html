@@ -61,6 +61,13 @@
 .nav-more-link{display:flex;align-items:center;min-height:44px;padding:.45rem .6rem;font-size:.86rem;
   color:#f4efe3;text-decoration:none;border-radius:2px}
 .nav-more-link:hover,.nav-more-link:focus-visible{background:rgba(217,185,120,.14);color:#d9b978}
+@media (min-width:641px){
+  /* لوحة «المزيد» بتتقص جوه شريط الناف، فبقت درج ثابت على يمين الشاشة */
+  .nav-more-panel{position:fixed;top:0;bottom:0;inset-inline-end:0;inset-inline-start:auto;
+    width:min(330px,86vw);min-width:0;padding:1.1rem .8rem;overflow:auto;border:0;
+    border-inline-start:1px solid rgba(217,185,120,.35);box-shadow:-18px 0 44px rgba(4,20,15,.5)}
+  .nav-more-panel .nav-more-link{min-height:46px;font-size:.9rem}
+}
 @media (max-width:640px){
   .head-nav-track{flex-wrap:wrap;gap:.15rem .55rem}
   .nav-more-panel{position:static;min-width:0;width:100%;margin-top:.35rem}
