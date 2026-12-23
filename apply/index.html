@@ -47,6 +47,24 @@
 @media (max-width:640px){
   .nav-more-toggle:checked ~ .nav-more-panel{width:min(300px,88vw)}
 }
+</style><style id="blk-icons">
+/* أيقونة لكل بلوك: نفس وزن الخط، إميرالد وذهبي، ومفيش أيقونة متكررة */
+.blk-ico{display:inline-grid;place-items:center;width:40px;height:40px;margin:0 0 .45rem;
+  border:1px solid rgba(138,100,32,.42);border-radius:999px;background:rgba(138,100,32,.07);
+  color:#8a6420;flex:none}
+.blk-ico svg{width:20px;height:20px}
+.cv-change .blk-ico,.cell .blk-ico{margin-bottom:.5rem}
+@media (max-width:640px){
+  .blk-ico{width:34px;height:34px;margin-bottom:.35rem}
+  .blk-ico svg{width:17px;height:17px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .blk-ico{transition:transform .25s ease,border-color .25s ease}
+  .cv-change:hover .blk-ico,.cell:hover .blk-ico,.svc-card:hover .blk-ico{transform:translateY(-2px);border-color:#d9b978}
+}
+</style><style id="blk-icons-ledger">
+/* خطوات الـledger شبكة بعمودين، فالأيقونة بتاخد صف كامل فوق العنوان */
+.ledger li > .blk-ico{grid-column:1/-1;justify-self:start;margin-bottom:.15rem}
 </style></head>
 <body>
 <header class="site-head"><span class="progress" aria-hidden="true"></span><a class="skip-link" href="#content">تخطَّ إلى المحتوى الرئيسي</a><a class="head-strip" href="/licence/"><span class="head-strip-text">التصنيف والتسجيل — إرشاد ومتابعة خطوة بخطوة</span><span class="head-strip-cta">افتح الدليل<span aria-hidden="true">←</span></span></a><div class="wrap"><div class="head-row"><div class="brand-group"><a href="/" class="brand-mark" aria-label="Doctor Hiring — الصفحة الرئيسية"><span class="logo-lock is-white"><img class="logo-mark" src="assets/logo-emblem-white.png" alt="" width="40" height="38" style="height:38px;width:auto" aria-hidden="true" decoding="async" loading="eager" fetchpriority="high"/><span class="logo-word">Doctor <span class="logo-word-accent">Hiring</span></span></span></a><span class="brand-tag">فريق تسويق وبحث وتطوير · السعودية والخليج</span></div><nav aria-label="أقسام الموقع" class="head-nav" id="site-nav"><div class="head-nav-track"><a href="/jobs/" class="nav-link"><span class="nav-label">الوظائف</span></a><a href="/cv/" class="nav-link"><span class="nav-label">السيرة الذاتية</span></a><a href="/institutions/" class="nav-link"><span class="nav-label">المنشآت</span></a><a href="/services/" class="nav-link"><span class="nav-label">خدماتنا</span></a><label for="nav-more-toggle" class="nav-link nav-more-btn" role="button"><span class="nav-label">المزيد</span></label></div></nav><div class="head-cta"><a href="https://wa.me/201115573634" target="_blank" rel="noopener noreferrer" class="btn btn-gold wa-btn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="wa-ico" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg><span class="wa-label">واتساب</span></a><button type="button" class="menu-btn" aria-label="المزيد من صفحات الموقع" aria-controls="site-nav" aria-expanded="false" id="menu-btn"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="menu-i" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="menu-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg><span class="menu-btn-label">المزيد</span></button></div></div></div></header><input type="checkbox" id="nav-more-toggle" class="nav-more-toggle" aria-label="صفحات أخرى"><label for="nav-more-toggle" class="nav-more-scrim" aria-hidden="true"></label><nav class="nav-more-panel" aria-label="صفحات أخرى"><label for="nav-more-toggle" class="nav-more-close" aria-label="إغلاق القائمة"><span aria-hidden="true">×</span></label><a class="nav-more-link" href="/licence/">التصنيف والتسجيل</a><a class="nav-more-link" href="/talent/">ترشيح الكوادر</a><a class="nav-more-link" href="/facilities/">بوابات المنشآت</a><a class="nav-more-link" href="/marketing/">التسويق والإعلانات</a><a class="nav-more-link" href="/reels/">باقات الريلز</a><a class="nav-more-link" href="/apply/">التقديم والترشيح</a><a class="nav-more-link" href="/saudi-file/">ملفك للسعودية</a><a class="nav-more-link" href="/institutions/files/">سجلّ الملفات الجاهزة</a></nav>
@@ -78,7 +96,7 @@
     <div class="svc-grid">
       <article class="svc-card">
         <span class="svc-no">٠١</span>
-        <h3>الترشيح</h3>
+        <span class="blk-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 11 2 2 4-4"/></svg></span><h3>الترشيح</h3>
         <p class="svc-body">نطابق ملفك على شاغر معلن أو احتياج منشأة، ونرشّحك عليه بعد موافقتك، ونبلغك برد المنشأة.</p>
         <p class="svc-price"><span class="svc-cur">الأجر على الشاغر الواحد، ويُتفق عليه قبل البدء</span></p>
         <ul class="svc-inc">
@@ -92,7 +110,7 @@
       </article>
       <article class="svc-card is-bundle">
         <span class="svc-no">٠٢</span>
-        <h3>الترشيح والتقديم على البوابة</h3>
+        <span class="blk-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 14h4"/><path d="m15 14 2 2-2 2"/></svg></span><h3>الترشيح والتقديم على البوابة</h3>
         <p class="svc-body">كل ما في خيار الترشيح، ونقدّم عنك على بوابة المنشأة من إيميل المكتب، ونرفع المستندات، ونتابع الحالة.</p>
         <p class="svc-price"><span class="svc-cur">الأجر على الشاغر الواحد، ويُتفق عليه قبل البدء</span><span class="svc-save">الأشمل</span></p>
         <ul class="svc-inc">
@@ -117,10 +135,10 @@
       <p class="lead">لا ترشيح ولا تقديم قبل موافقتك، ولا أجر قبل أن تعرفه.</p>
     </header>
     <ol class="ledger">
-      <li><span class="step-num">٠١</span><p class="step-title">ترسل ملفك</p><p class="step-body">سيرتك، وتخصصك ودرجتك، وحالة ترخيصك وتصنيفك، ومدينتك، وجاهزيتك للنقل.</p></li>
-      <li><span class="step-num">٠٢</span><p class="step-title">نطابقك على شاغر محدد</p><p class="step-body">نعرض عليك الشاغر بتخصصه ودرجته ومدينته وشروطه، ونقول لك ما نعرفه عن الاحتياج قبل أي خطوة.</p></li>
-      <li><span class="step-num">٠٣</span><p class="step-title">توافق على الشاغر والسعر</p><p class="step-body">توافق على الشاغر وعلى الأجر، وبعدها فقط نرسل ملفك أو نقدّم عنك.</p></li>
-      <li><span class="step-num">٠٤</span><p class="step-title">نرشّح ونقدّم ونتابع</p><p class="step-body">نرسل ملفك أو نقدّم على البوابة من إيميل المكتب، ونبلغك بكل رد أو طلب مستند، ونتابع لحد ما ييجي جواب.</p></li>
+      <li><span class="blk-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M19 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h9l6 6v11a1 1 0 0 1-1 1Z"/><path d="m9 15 3-3 3 3"/><path d="M12 12v6"/></svg></span><span class="step-num">٠١</span><p class="step-title">ترسل ملفك</p><p class="step-body">سيرتك، وتخصصك ودرجتك، وحالة ترخيصك وتصنيفك، ومدينتك، وجاهزيتك للنقل.</p></li>
+      <li><span class="blk-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg></span><span class="step-num">٠٢</span><p class="step-title">نطابقك على شاغر محدد</p><p class="step-body">نعرض عليك الشاغر بتخصصه ودرجته ومدينته وشروطه، ونقول لك ما نعرفه عن الاحتياج قبل أي خطوة.</p></li>
+      <li><span class="blk-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-4-4"/><path d="M4 21V5a2 2 0 0 1 2-2h9l5 5v13"/><path d="m14 15 2 2 4-4"/></svg></span><span class="step-num">٠٣</span><p class="step-title">توافق على الشاغر والسعر</p><p class="step-body">توافق على الشاغر وعلى الأجر، وبعدها فقط نرسل ملفك أو نقدّم عنك.</p></li>
+      <li><span class="blk-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L3 21l1.1-3.3A8.4 8.4 0 1 1 21 11.5Z"/><path d="m9 11 2 2 4-4"/></svg></span><span class="step-num">٠٤</span><p class="step-title">نرشّح ونقدّم ونتابع</p><p class="step-body">نرسل ملفك أو نقدّم على البوابة من إيميل المكتب، ونبلغك بكل رد أو طلب مستند، ونتابع لحد ما ييجي جواب.</p></li>
     </ol>
   </div>
 </section>
@@ -132,10 +150,10 @@
       <h2 id="what-title">رد مكتوب على كل شاغر، وسجل بما أُرسل عنك</h2>
     </header>
     <div class="grid2">
-      <div class="cell"><h3>رد على كل شاغر</h3><p>تعرف كل شاغر رُشّحت عليه ونتيجته: مقابلة، أو طلب مستندات، أو اعتذار، بلا صمت ولا انتظار بلا سبب.</p></div>
-      <div class="cell"><h3>سجل بما أُرسل</h3><p>تعرف ما أُرسل عنك، ومتى، وعلى أي بوابة، فتعرف بالظبط أين ملفك.</p></div>
-      <div class="cell"><h3>تنبيه بالناقص</h3><p>نقول لك المستند أو البيان الذي ينقص ملفك قبل أن توقفه المنشأة، لا بعده.</p></div>
-      <div class="cell"><h3>بياناتك تحت سيطرتك</h3><p>لا تُنشر بياناتك على الموقع، ولا تُرسل لجهة لم توافق عليها.</p></div>
+      <div class="cell"><span class="blk-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L3 21l1.1-3.3A8.4 8.4 0 1 1 21 11.5Z"/><path d="m9 11 2 2 4-4"/></svg></span><h3>رد على كل شاغر</h3><p>تعرف كل شاغر رُشّحت عليه ونتيجته: مقابلة، أو طلب مستندات، أو اعتذار، بلا صمت ولا انتظار بلا سبب.</p></div>
+      <div class="cell"><span class="blk-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></span><h3>سجل بما أُرسل</h3><p>تعرف ما أُرسل عنك، ومتى، وعلى أي بوابة، فتعرف بالظبط أين ملفك.</p></div>
+      <div class="cell"><span class="blk-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><h3>تنبيه بالناقص</h3><p>نقول لك المستند أو البيان الذي ينقص ملفك قبل أن توقفه المنشأة، لا بعده.</p></div>
+      <div class="cell"><span class="blk-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 11v3"/><circle cx="12" cy="9" r="1"/></svg></span><h3>بياناتك تحت سيطرتك</h3><p>لا تُنشر بياناتك على الموقع، ولا تُرسل لجهة لم توافق عليها.</p></div>
     </div>
   </div>
 </section>
@@ -159,7 +177,7 @@
 
 <section class="endcta">
   <div class="wrap">
-    <h2>ابعت ملفك، وقول لنا الخيار</h2>
+    <span class="blk-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span><h2>ابعت ملفك، وقول لنا الخيار</h2>
     <p>راسلنا على واتساب بالسيرة والتخصص والدرجة والمدينة وحالة الترخيص، ونعرض عليك أول شاغر يناسب ملفك.</p>
     <div class="hero-cta">
       <a class="btn btn-gold" href="https://wa.me/201115573634?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%85%D9%86%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B1%D8%B4%D9%8A%D8%AD%20%D9%88%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85.%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D8%B1%D8%B4%D9%8A%D8%AD%20%D8%B9%D9%84%D9%89%20%D8%B4%D8%A7%D8%BA%D8%B1%20%D9%8A%D9%86%D8%A7%D8%B3%D8%A8%20%D9%85%D9%84%D9%81%D9%8A.%0A%D8%A7%D9%84%D8%AA%D8%AE%D8%B5%D8%B5%20%D9%88%D8%A7%D9%84%D8%AF%D8%B1%D8%AC%D8%A9%3A%0A%D8%AD%D8%A7%D9%84%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5%20%D9%88%D8%A7%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D9%81%3A%0A%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%D8%A9%3A%0A%D8%A7%D9%84%D8%AC%D8%A7%D9%87%D8%B2%D9%8A%D8%A9%20%D9%84%D9%84%D9%86%D9%82%D9%84%3A" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg>اطلب الترشيح على واتساب</a>
