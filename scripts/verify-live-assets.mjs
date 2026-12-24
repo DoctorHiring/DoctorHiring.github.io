@@ -14,11 +14,41 @@ const BASE = (process.argv[2] || 'https://doctorhiring.github.io').replace(/\/+$
 const DIST = path.resolve('dist')
 const CONCURRENCY = 6
 
-const PAGES = [
-  '/', '/jobs/', '/services/', '/institutions/', '/licence/', '/cv/', '/portfolio/',
-  '/talent/', '/facilities/', '/marketing/', '/reels/', '/apply/', '/saudi-file/',
-  '/institutions/files/', '/jobs/derm-consultant/',
+/**
+ * القائمة بقت **كل** مسارات الموقع: بنقرا الـsitemap الحي ونضيف عليه الصفحات
+ * اللي مش فيه (noindex أو صفحات مستقلة أو 404). قبل كده كانت ١٥ صفحة مكتوبة
+ * بالإيد، و/collect/pediatric-dentistry/ و/concepts/ ما كانوش فيها أصلًا —
+ * وده بالظبط اللي خلّى عطل الجافاسكريبت يعدّي.
+ */
+const EXTRA_PAGES = [
+  '/concepts/',
+  '/p/bd2ac2b8828a/',
+  '/jobs/derm-consultant/',
+  '/apply/',
+  '/saudi-file/',
+  '/404.html',
 ]
+
+async function allPages() {
+  const pages = new Set(EXTRA_PAGES)
+  try {
+    const res = await fetch(`${BASE}/sitemap.xml`, { headers: { 'user-agent': 'dh-verify' } })
+    if (res.ok) {
+      const xml = await res.text()
+      for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+        const p = m[1].replace(BASE, '').replace(/^https?:\/\/[^/]+/, '')
+        if (p) pages.add(p.endsWith('/') || p.endsWith('.html') ? p : `${p}/`)
+      }
+    } else {
+      console.warn(`sitemap ${res.status} — الفحص ماشي على القائمة اليدوية بس`)
+    }
+  } catch (e) {
+    console.warn('sitemap fetch failed:', String(e.message || e).slice(0, 80))
+  }
+  return [...pages]
+}
+
+const PAGES = await allPages()
 
 const SKIP = /^(?:[a-z]+:|\/\/|#|data:|mailto:|tel:|javascript:)/i
 
