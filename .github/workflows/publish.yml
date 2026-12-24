@@ -41,6 +41,22 @@ jobs:
           # أي bundle بيتزرع في جذر الريبو بالغلط بيتمسح هنا: مكانه الصح /static/
           # frame-guard.js مستثنى لأنه ملف مستقل بيتحمّل من الجذر.
           find . -maxdepth 1 -type f -name '*.js' ! -name 'frame-guard.js' -print -delete || true
+          # مسح ملفات static/ اللي اسمها مش مذكور في أي HTML أو JS أو CSS في الريبو.
+          # كل بيلد بيطلع أسماء hash جديدة والقديم بيتفضل للأبد (كان ٢٢٩ ملف ميت من ٢٣٩).
+          # الشرط متحفظ: الملف بيتمسح بس لو اسمه مش موجود في أي مكان، فمستحيل نمسح
+          # ملف صفحة بتطلبه. الحزم القديمة اللي بتشاور على بعض بتتمسح على نشرتين.
+          if [ -d static ]; then
+            pruned=0
+            for f in static/*; do
+              [ -f "$f" ] || continue
+              b=$(basename "$f")
+              if ! grep -rqF --include='*.html' --include='*.js' --include='*.css' -- "$b" .; then
+                rm -f "$f"; pruned=$((pruned+1))
+              fi
+            done
+            echo "pruned $pruned unreferenced files from static/"
+          fi
+
           git add -A
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
           git commit -m "publish: site update"
