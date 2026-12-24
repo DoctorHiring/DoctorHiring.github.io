@@ -60,3 +60,22 @@ jobs:
           done
           echo "push failed after 3 attempts"
           exit 1
+
+      # فحص لايف بعد كل نشر، جوه سجل التشغيل نفسه: كل مسار في الـsitemap + الصفحات
+      # اللي بره الـsitemap، وكل أصل /static بتطلبه. قبل كده كان سكربت بشغّله أنا
+      # على ١٥ صفحة بس، والصفحتين اللي وقعوا (collect · concepts) ما كانوش فيه.
+      - name: Verify every route and asset live
+        if: always()
+        shell: bash
+        run: |
+          set -uo pipefail
+          for i in 1 2 3 4 5 6 7 8; do
+            echo "── live check attempt $i ──"
+            if node scripts/verify-live-assets.mjs https://doctorhiring.github.io; then
+              echo "live check green"
+              exit 0
+            fi
+            sleep 45
+          done
+          echo "live check still red after 8 attempts"
+          exit 1
