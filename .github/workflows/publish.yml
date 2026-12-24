@@ -50,7 +50,7 @@ jobs:
             for f in static/*; do
               [ -f "$f" ] || continue
               b=$(basename "$f")
-              if ! grep -rqF --include='*.html' --include='*.js' --include='*.css' -- "$b" .; then
+              if ! grep -rqF --exclude-dir=.git --exclude-dir=node_modules --include='*.html' --include='*.js' --include='*.css' -- "$b" .; then
                 rm -f "$f"; pruned=$((pruned+1))
               fi
             done
