@@ -13,7 +13,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Check site files
         shell: bash
         run: |
@@ -28,13 +28,23 @@ jobs:
               return [f, f + '.html', os.path.join(f, 'index.html')] if f else ['index.html']
           pages = [p for p in glob.glob('**/*.html', recursive=True) if not p.startswith('.')]
           ext = set()
+          # روابط preconnect / dns-prefetch / preload مش صفحات: طلبها بيرجع 404 ويفشل الفحص من غير سبب.
+          SKIP_REL = ('preconnect', 'dns-prefetch', 'preload', 'modulepreload', 'manifest', 'icon', 'apple-touch-icon')
           for page in pages:
               txt = open(page, encoding='utf-8', errors='ignore').read()
               base = '/' + os.path.dirname(page)
-              for m in re.finditer(r'<(?:a|link|img|script|source|iframe)\b[^>]*?\s(?:href|src)="([^"]+)"', txt):
-                  u = m.group(1).strip()
+              for m in re.finditer(r'<(a|link|img|script|source|iframe)\b([^>]*?)\s(?:href|src)="([^"]+)"', txt):
+                  tag, attrs, u = m.group(1), m.group(2), m.group(3).strip()
+                  if tag == 'link':
+                      rel = re.search(r'rel="([^"]*)"', attrs)
+                      if rel and any(k in rel.group(1).lower() for k in SKIP_REL):
+                          continue
                   if u.startswith(('http://', 'https://')):
-                      if not u.startswith(SITE): ext.add(u)
+                      if not u.startswith(SITE):
+                          # أصل مجرد زي fonts.googleapis.com مش صفحة، ومش بيتفتح كرابط
+                          if urlparse(u).path in ('', '/'):
+                              continue
+                          ext.add(u)
                       continue
                   if u.startswith(('#', 'mailto:', 'tel:', 'javascript:', 'data:', '//')) or not u: continue
                   path = u if u.startswith('/') else os.path.normpath(os.path.join(base, u))
