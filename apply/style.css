@@ -549,3 +549,7 @@ body[data-nav='open'] .menu-btn {
 
 /* زر واتساب في هيدر الصفحات المستقلة: أيقونة كريمي فوق الطوبي (كانت بلون الخلفية فمش باينة) */
 .site-head .head-cta .wa-btn,.site-head .head-cta .wa-btn .wa-ico{color:#fbf7f0!important}
+
+/* الكروت: بدون برواز — ظل خفيف زي كارت الهوية (٢٨ ديسمبر) */
+.svc-card,.mk-svc,.mk-step,.cv-change,.cv-facts,.cv-step,.cv-cta,.soc-shot,.hero-group,.hero-group--bundle{border:0!important;box-shadow:0 22px 44px -32px rgba(42,37,32,.38)}
+.svc-card.is-bundle{background:#f2dfc8!important}
